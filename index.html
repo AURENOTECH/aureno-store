@@ -1,36 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>Nexora IA | Aureno Store</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#06031a;color:#e8e8f0;font-family:sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.card{max-width:460px;width:100%;text-align:center}
-header{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#9090b0;margin-bottom:28px}
-h1{font-size:28px;font-weight:700;margin-bottom:12px}
-p.desc{color:#b0b0c8;margin-bottom:28px;line-height:1.6}
-.btn{display:block;width:100%;padding:16px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-size:17px;font-weight:700;text-decoration:none;margin-bottom:8px}
-.small{font-size:12px;color:#7070a0;margin-bottom:28px}
-ol{text-align:left;color:#b0b0c8;padding-left:20px;line-height:2}
-footer{margin-top:36px;font-size:12px;color:#5050a0}
+*{box-sizing:border-box;margin:0}body{font-family:Roboto,system-ui,sans-serif;background:#fff;color:#1b1c22;padding-bottom:40px}
+.w{max-width:520px;margin:auto;padding:0 20px}
+.bar{position:sticky;top:0;background:#fff;padding:14px 0;font-size:20px;font-weight:700;color:#5b3cff;border-bottom:1px solid #eee}
+.app{display:flex;gap:18px;align-items:center;margin:24px 0}
+.ic{width:84px;height:84px;border-radius:20px;background:#06031a;display:grid;place-items:center;overflow:hidden;position:relative}
+.ic i{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#fff 0,#c4a5ff 28%,#8b5cf6 52%,#22c3ff 85%);box-shadow:0 0 18px #3b6bff}
+.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{font-size:1.6rem}.dev{color:#5b3cff;font-weight:600}
+.stats{display:flex;text-align:center;margin-bottom:20px}.stats div{flex:1;border-right:1px solid #eee}.stats div:last-child{border:0}small{display:block;color:#6b6d78}
+.btn{display:block;text-align:center;background:#5b3cff;color:#fff;font-weight:700;padding:14px;border-radius:999px;text-decoration:none}
+h2{font-size:1.15rem;margin:30px 0 8px}p,li{line-height:1.6;color:#464853}ol{padding-left:20px}
+footer{margin-top:36px;color:#8a8c96;font-size:.85rem;text-align:center}
 </style>
 </head>
 <body>
-<div class="card">
-<header>Aureno Store</header>
-
-<h1>Nexora IA</h1>
-<p class="desc">O aplicativo de inteligência artificial da Aureno Tech.</p>
-<a class="btn" href="https://github.com/AURENOTECH/aureno-store/releases/latest/download/Nexora-AI-c177101.apk">Descarregar para Android</a>
-<p class="small">Ficheiro APK, 58 MB</p>
-<ol>
-<li>Toque em Descarregar para Android.</li>
-<li>Abra o ficheiro descarregado.</li>
-<li>Se o Android pedir, autorize a instalação e toque em Instalar.</li>
-</ol>
-<footer>Aureno Tech</footer>
+<div class="w">
+<div class="bar">Aureno Store</div>
+<div class="app"><div class="ic"><i></i><img src="icon.png" alt="" onerror="this.remove()"></div><div><h1>Nexora IA</h1><div class="dev">Aureno Tech</div></div></div>
+<div class="stats"><div><b>58 MB</b><small>Tamanho</small></div><div><b>APK</b><small>Ficheiro</small></div><div><b>Android</b><small>Sistema</small></div></div>
+<a class="btn" href="https://github.com/AURENOTECH/aureno-store/releases/latest/download/Nexora-AI-c177101.apk">Instalar</a>
+<h2>Sobre este aplicativo</h2>
+<p>O aplicativo de inteligência artificial da Aureno Tech.</p>
+<h2>Como instalar</h2>
+<ol><li>Toque em <b>Instalar</b> para descarregar o ficheiro.</li><li>Abra o ficheiro descarregado.</li><li>Se o Android pedir, autorize a instalação.</li></ol>
+<footer>© Aureno Tech</footer>
 </div>
 </body>
 </html>
