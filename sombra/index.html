@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Sombra Fujona</title>
+<style>body{margin:0;height:100vh;height:100dvh;background:#0b0a14;color:#fff;font:600 16px system-ui;display:flex;flex-direction:column;overflow:hidden;touch-action:none;user-select:none}#h{padding:12px;text-align:center}canvas{flex:1;width:100%;min-height:0;touch-action:none}</style>
+</head>
+<body>
+<div id="h"></div>
+<canvas id="c"></canvas>
+<script>
+var c=document.getElementById('c'),x=c.getContext('2d'),h=document.getElementById('h'),W,H,p,trail,luzes,t,nivel=1,estado='inicio',alvo=null,antes=0;
+function medir(){W=c.width=c.clientWidth;H=c.height=c.clientHeight}
+function saida(){return{x:W/2,y:50}}
+function novo(){medir();p={x:W/2,y:H-60};trail=[];t=0;alvo=null;luzes=[];var n=2+nivel;while(luzes.length<n){var l={x:30+Math.random()*(W-60),y:100+Math.random()*(H-220)};luzes.push(l)}}
+function d(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function ponto(e){var r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+c.onpointerdown=function(e){if(estado!='jogo'){if(estado=='ganhou')nivel++;novo();estado='jogo';return}alvo=ponto(e)};
+c.onpointermove=function(e){if(alvo)alvo=ponto(e)};
+c.onpointerup=c.onpointercancel=function(){alvo=null};
+function bola(a,r,cor){x.beginPath();x.arc(a.x,a.y,r,0,7);x.fillStyle=cor;x.fill()}
+function passo(agora){var dt=Math.min((agora-antes)/1000,.05);antes=agora;
+if(estado=='jogo'){t+=dt;if(alvo){var dist=d(p,alvo);if(dist>2){var v=Math.min(190*dt,dist);p.x+=(alvo.x-p.x)/dist*v;p.y+=(alvo.y-p.y)/dist*v}}
+trail.push({t:t,x:p.x,y:p.y});
+luzes=luzes.filter(function(l){return d(p,l)>24});
+if(!luzes.length&&d(p,saida())<30)estado='ganhou'}
+x.clearRect(0,0,W,H);
+if(p){var s=null;if(t>3){while(trail.length>1&&trail[1].t<=t-3)trail.shift();s=trail[0];if(estado=='jogo'&&d(s,p)<24)estado='perdeu'}
+bola(saida(),26,luzes.length?'#333050':'#22c58b');
+luzes.forEach(function(l){bola(l,10,'#ffd34d')});
+if(s){bola(s,16,'#000');x.strokeStyle='#ff4d6d';x.lineWidth=3;x.stroke()}
+bola(p,14,'#7b61ff')}
+h.textContent=estado=='jogo'?'Nível '+nivel+' | Luzes: '+luzes.length+(t<3?' | A sombra acorda em '+Math.ceil(3-t):''):estado=='ganhou'?'Fugiu! Toque para o próximo nível':estado=='perdeu'?'A sombra apanhou-o. Toque para repetir':'Sombra Fujona: apanhe as luzes e saia. Toque para começar';
+requestAnimationFrame(passo)}
+medir();requestAnimationFrame(passo);
+</script>
+</body>
+</html>
