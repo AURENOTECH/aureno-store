@@ -3,37 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0b0a14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
 <title>Sombra Fujona</title>
-<style>body{margin:0;height:100vh;height:100dvh;background:#0b0a14;color:#fff;font:600 16px system-ui;display:flex;flex-direction:column;overflow:hidden;touch-action:none;user-select:none}#h{padding:12px;text-align:center}canvas{flex:1;width:100%;min-height:0;touch-action:none}</style>
+<style>body{margin:0;height:100vh;height:100dvh;background:#0b0a14;color:#fff;font:600 16px system-ui;display:flex;flex-direction:column;overflow:hidden;touch-action:none;user-select:none}header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}button{font:inherit;color:#fff;background:#7b61ff;border:0;border-radius:999px;padding:10px 18px}main{flex:1;position:relative;min-height:0}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#o{position:absolute;inset:0;background:#0b0a14ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}#o[hidden]{display:none}h1{margin:0;font-size:2.2rem}p{margin:0;max-width:320px;line-height:1.5;color:#c9c6e4}</style>
 </head>
 <body>
-<div id="h"></div>
-<canvas id="c"></canvas>
+<header><span id="h"></span><span><button id="som">Som: sim</button> <button id="pa">Pausa</button></span></header>
+<main><canvas id="c"></canvas>
+<div id="o"><h1 id="tt">Sombra Fujona</h1><p id="tx">Arraste o dedo para andar. Apanhe as luzes e saia pelo círculo verde. A sua sombra repete os seus passos: não lhe toque!</p><button id="go">Jogar</button><p id="rec"></p></div></main>
 <script>
-var c=document.getElementById('c'),x=c.getContext('2d'),h=document.getElementById('h'),W,H,p,trail,luzes,t,nivel=1,estado='inicio',alvo=null,antes=0;
+function $(i){return document.getElementById(i)}
+var c=$('c'),x=c.getContext('2d'),W,H,p,trail,luzes,muros,t,nivel=1,vidas=3,estado='menu',alvo=null,antes=0,som=true,ac,rec=1;
+try{rec=+localStorage.getItem('rec')||1}catch(e){}
+function bip(f,dur){if(!som)return;try{ac=ac||new AudioContext();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+(dur||.1))}catch(e){}}
 function medir(){W=c.width=c.clientWidth;H=c.height=c.clientHeight}
-function saida(){return{x:W/2,y:50}}
-function novo(){medir();p={x:W/2,y:H-60};trail=[];t=0;alvo=null;luzes=[];var n=2+nivel;while(luzes.length<n){var l={x:30+Math.random()*(W-60),y:100+Math.random()*(H-220)};luzes.push(l)}}
+function saida(){return{x:W/2,y:40}}
 function d(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function preso(a,r){return muros.some(function(m){return a.x>m.x-r&&a.x<m.x+m.w+r&&a.y>m.y-r&&a.y<m.y+m.h+r})}
+function novo(){medir();muros=[];var q=Math.min(nivel-1,3);for(var i=0;i<q;i++){var w=W*.55;muros.push({x:i%2?W-w:0,y:H*[.45,.65,.27][i],w:w,h:14})}p={x:W/2,y:H-40};trail=[];t=0;alvo=null;luzes=[];var n=Math.min(2+nivel,12),k=0;while(luzes.length<n&&k++<500){var l={x:30+Math.random()*(W-60),y:80+Math.random()*(H-180)};if(!preso(l,22))luzes.push(l)}}
+function mostra(tit,txt,bt){estado=estado=='jogo'?'pausa':estado;$('tt').textContent=tit;$('tx').textContent=txt;$('go').textContent=bt;$('rec').textContent='Recorde: nível '+rec;$('o').hidden=false}
+$('go').onclick=function(){$('o').hidden=true;if(estado!='pausa'){if(estado=='ganhou')nivel++;if(estado=='fim'){nivel=1;vidas=3}novo()}estado='jogo';bip(440)};
+$('pa').onclick=function(){if(estado=='jogo')mostra('Pausa','A sombra também parou.','Continuar')};
+$('som').onclick=function(){som=!som;this.textContent='Som: '+(som?'sim':'não')};
+document.addEventListener('visibilitychange',function(){if(document.hidden)$('pa').onclick()});
 function ponto(e){var r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-c.onpointerdown=function(e){if(estado!='jogo'){if(estado=='ganhou')nivel++;novo();estado='jogo';return}alvo=ponto(e)};
-c.onpointermove=function(e){if(alvo)alvo=ponto(e)};
-c.onpointerup=c.onpointercancel=function(){alvo=null};
-function bola(a,r,cor){x.beginPath();x.arc(a.x,a.y,r,0,7);x.fillStyle=cor;x.fill()}
-function passo(agora){var dt=Math.min((agora-antes)/1000,.05);antes=agora;
-if(estado=='jogo'){t+=dt;if(alvo){var dist=d(p,alvo);if(dist>2){var v=Math.min(190*dt,dist);p.x+=(alvo.x-p.x)/dist*v;p.y+=(alvo.y-p.y)/dist*v}}
-trail.push({t:t,x:p.x,y:p.y});
-luzes=luzes.filter(function(l){return d(p,l)>24});
-if(!luzes.length&&d(p,saida())<30)estado='ganhou'}
-x.clearRect(0,0,W,H);
-if(p){var s=null;if(t>3){while(trail.length>1&&trail[1].t<=t-3)trail.shift();s=trail[0];if(estado=='jogo'&&d(s,p)<24)estado='perdeu'}
-bola(saida(),26,luzes.length?'#333050':'#22c58b');
-luzes.forEach(function(l){bola(l,10,'#ffd34d')});
-if(s){bola(s,16,'#000');x.strokeStyle='#ff4d6d';x.lineWidth=3;x.stroke()}
-bola(p,14,'#7b61ff')}
-h.textContent=estado=='jogo'?'Nível '+nivel+' | Luzes: '+luzes.length+(t<3?' | A sombra acorda em '+Math.ceil(3-t):''):estado=='ganhou'?'Fugiu! Toque para o próximo nível':estado=='perdeu'?'A sombra apanhou-o. Toque para repetir':'Sombra Fujona: apanhe as luzes e saia. Toque para começar';
+c.onpointerdown=function(e){alvo=ponto(e)};c.onpointermove=function(e){if(alvo)alvo=ponto(e)};c.onpointerup=c.onpointercancel=function(){alvo=null};
+function bola(a,r,cor,borda){x.beginPath();x.arc(a.x,a.y,r,0,7);x.fillStyle=cor;x.fill();if(borda){x.strokeStyle=borda;x.lineWidth=3;x.stroke()}}
+function atraso(s){var alvoT=t-s;if(alvoT<0)return null;var lo=0,hi=trail.length-1;while(lo<hi){var m=(lo+hi+1)>>1;if(trail[m].t<=alvoT)lo=m;else hi=m-1}return trail[lo]}
+function anda(dt){if(!alvo)return;var dist=d(p,alvo);if(dist<3)return;var v=Math.min(200*dt,dist),nx=Math.max(14,Math.min(W-14,p.x+(alvo.x-p.x)/dist*v)),ny=Math.max(14,Math.min(H-14,p.y+(alvo.y-p.y)/dist*v));if(!preso({x:nx,y:p.y},14))p.x=nx;if(!preso({x:p.x,y:ny},14))p.y=ny}
+function passo(agora){var dt=Math.min((agora-antes)/1000,.05);antes=agora;var sombras=[];
+if(p){if(estado=='jogo'){t+=dt;anda(dt);trail.push({t:t,x:p.x,y:p.y});var n=luzes.length;luzes=luzes.filter(function(l){return d(p,l)>24});if(luzes.length<n)bip(880)}
+[3,6].slice(0,nivel>=5?2:1).forEach(function(s){var a=atraso(s);if(a)sombras.push(a)});
+if(estado=='jogo'){if(sombras.some(function(s){return d(s,p)<24})){vidas--;bip(120,.4);if(vidas){estado='perdeu';mostra('Apanhado!','Vidas: '+vidas,'Repetir')}else{estado='fim';mostra('Fim do jogo','Chegou ao nível '+nivel+'.','Jogar de novo')}}else if(!luzes.length&&d(p,saida())<30){bip(660,.3);estado='ganhou';if(nivel+1>rec){rec=nivel+1;try{localStorage.setItem('rec',rec)}catch(e){}}mostra('Fugiu!','Nível '+nivel+' concluído.'+(nivel==4?' Cuidado: agora são duas sombras!':''),'Próximo nível')}}
+x.clearRect(0,0,W,H);bola(saida(),26,luzes.length?'#333050':'#22c58b');muros.forEach(function(m){x.fillStyle='#4a4570';x.fillRect(m.x,m.y,m.w,m.h)});luzes.forEach(function(l){bola(l,10,'#ffd34d')});sombras.forEach(function(s){bola(s,15,'#000','#ff4d6d')});bola(p,14,'#7b61ff','#fff');
+$('h').textContent='Nível '+nivel+' | Vidas '+vidas+' | Luzes '+luzes.length}
 requestAnimationFrame(passo)}
-medir();requestAnimationFrame(passo);
+$('rec').textContent='Recorde: nível '+rec;requestAnimationFrame(passo);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
