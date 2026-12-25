@@ -23,6 +23,7 @@ h1{font-size:1.6rem}h2{font-size:1.1rem;margin-bottom:8px}.ac{color:var(--ac);fo
 .alt{margin-top:10px;background:transparent;color:var(--ac);border:2px solid var(--ac)}
 iframe{width:100%;max-width:300px;aspect-ratio:9/16;border:0;border-radius:16px;display:block;margin:auto}
 input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid #8886;border-radius:12px;padding:12px;margin-bottom:10px}
+.st{display:flex;gap:4px;margin-bottom:10px}.st button{background:none;border:0;font-size:2.2rem;line-height:1;color:#9996;padding:4px}.st button.on,.y{color:#f5a623}
 .c{border-top:1px solid #8883;padding:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}
 p,li{color:var(--mu)}ol{padding-left:20px}details{padding:8px 0}summary{font-weight:600}
 footer{margin-top:28px;color:var(--mu);font-size:.85rem;text-align:center}footer img{width:96px;display:block;margin:0 auto 8px}
@@ -40,9 +41,10 @@ footer{margin-top:28px;color:var(--mu);font-size:.85rem;text-align:center}footer
 <section><h2>Veja o vídeo</h2><iframe src="https://www.youtube.com/embed/Rg5_i7jadvk" title="Vídeo do Nexora IA" loading="lazy" allowfullscreen></iframe></section>
 <section><h2>Comentários</h2>
 <form id="f">
+<div class="st" id="st" aria-label="Estrelas"></div>
 <input name="nome" placeholder="O seu nome" maxlength="40" required>
 <textarea name="texto" placeholder="Escreva o seu comentário" rows="3" maxlength="500" required></textarea>
-<input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <button class="btn">Publicar comentário</button>
 <p id="m" role="status"></p>
 </form>
@@ -58,10 +60,12 @@ footer{margin-top:28px;color:var(--mu);font-size:.85rem;text-align:center}footer
 <footer><img src="logo.svg" alt="Selo da Aureno Store">© Aureno Tech</footer>
 </div>
 <script>
-var $=function(i){return document.getElementById(i)},API='https://aureno-comentarios.aurenotech.workers.dev';
+var $=function(i){return document.getElementById(i)},API='https://aureno-comentarios.aurenotech.workers.dev',nota=0;
 $('s').onclick=function(){var u=location.href,b=this;if(navigator.share){navigator.share({title:'Nexora IA',url:u}).catch(function(){})}else{navigator.clipboard.writeText(u).then(function(){b.textContent='Link copiado'})}};
-function load(){fetch(API).then(function(r){return r.json()}).then(function(a){var l=$('l');l.textContent='';if(!a.length){l.textContent='Seja o primeiro a comentar.'}a.forEach(function(c){var d=document.createElement('div'),n=document.createElement('b'),t=document.createElement('p');d.className='c';n.textContent=c.nome;t.textContent=c.texto;d.append(n,t);l.append(d)})}).catch(function(){$('l').textContent='Não foi possível carregar os comentários.'})}
-$('f').onsubmit=function(e){e.preventDefault();var f=e.target,m=$('m');m.textContent='A publicar…';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(function(r){return r.json()}).then(function(j){if(j.ok){f.reset();m.textContent='Comentário publicado.';load()}else{m.textContent=j.erro}}).catch(function(){m.textContent='Falhou. Tente outra vez.'})};
+function pinta(n){nota=n;[].forEach.call($('st').children,function(b,i){b.className=i<n?'on':''})}
+[1,2,3,4,5].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent='\u2605';b.setAttribute('aria-label',n+' estrelas');b.onclick=function(){pinta(n)};$('st').append(b)});
+function load(){fetch(API).then(function(r){return r.json()}).then(function(a){var l=$('l');l.textContent='';if(!a.length){l.textContent='Seja o primeiro a comentar.'}a.forEach(function(c){var d=document.createElement('div'),n=document.createElement('b'),s=document.createElement('div'),t=document.createElement('p');d.className='c';s.className='y';n.textContent=c.nome;s.textContent='\u2605'.repeat(c.estrelas)+'\u2606'.repeat(5-c.estrelas);t.textContent=c.texto;d.append(n,s,t);l.append(d)})}).catch(function(){$('l').textContent='Não foi possível carregar os comentários.'})}
+$('f').onsubmit=function(e){e.preventDefault();var f=e.target,m=$('m');if(!nota){m.textContent='Toque nas estrelas para escolher a nota.';return}var d=Object.fromEntries(new FormData(f));d.estrelas=nota;m.textContent='A publicar\u2026';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j.ok){f.reset();pinta(0);m.textContent='Comentário publicado.';load()}else{m.textContent=j.erro}}).catch(function(x){m.textContent='Sem ligação ao serviço de comentários ('+x.message+').'})};
 load();
 </script>
 </body>
