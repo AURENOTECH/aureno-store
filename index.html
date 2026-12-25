@@ -22,6 +22,8 @@ h1{font-size:1.6rem}h2{font-size:1.1rem;margin-bottom:8px}.ac{color:var(--ac);fo
 .btn{display:block;width:100%;text-align:center;background:var(--ac);color:#fff;font:700 1rem system-ui;padding:14px;border:0;border-radius:999px;text-decoration:none}
 .alt{margin-top:10px;background:transparent;color:var(--ac);border:2px solid var(--ac)}
 iframe{width:100%;max-width:300px;aspect-ratio:9/16;border:0;border-radius:16px;display:block;margin:auto}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid #8886;border-radius:12px;padding:12px;margin-bottom:10px}
+.c{border-top:1px solid #8883;padding:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}
 p,li{color:var(--mu)}ol{padding-left:20px}details{padding:8px 0}summary{font-weight:600}
 footer{margin-top:28px;color:var(--mu);font-size:.85rem;text-align:center}footer img{width:96px;display:block;margin:0 auto 8px}
 </style>
@@ -36,7 +38,16 @@ footer{margin-top:28px;color:var(--mu);font-size:.85rem;text-align:center}footer
 <button class="btn alt" id="s">Partilhar</button>
 </section>
 <section><h2>Veja o vídeo</h2><iframe src="https://www.youtube.com/embed/Rg5_i7jadvk" title="Vídeo do Nexora IA" loading="lazy" allowfullscreen></iframe></section>
-<section><h2>Comentários</h2><p>Diga o que achou do Nexora IA nos comentários do nosso vídeo.</p><a class="btn alt" href="https://www.youtube.com/watch?v=Rg5_i7jadvk">Comentar no YouTube</a></section>
+<section><h2>Comentários</h2>
+<form id="f">
+<input name="nome" placeholder="O seu nome" maxlength="40" required>
+<textarea name="texto" placeholder="Escreva o seu comentário" rows="3" maxlength="500" required></textarea>
+<input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<button class="btn">Publicar comentário</button>
+<p id="m" role="status"></p>
+</form>
+<div id="l"></div>
+</section>
 <section><h2>Sobre este aplicativo</h2><p>O aplicativo de inteligência artificial da Aureno Tech.</p></section>
 <section><h2>Perguntas frequentes</h2>
 <details><summary>Como instalo?</summary><ol><li>Toque em Instalar.</li><li>Abra o ficheiro descarregado.</li><li>Se o Android pedir, autorize a instalação.</li></ol></details>
@@ -47,7 +58,11 @@ footer{margin-top:28px;color:var(--mu);font-size:.85rem;text-align:center}footer
 <footer><img src="logo.svg" alt="Selo da Aureno Store">© Aureno Tech</footer>
 </div>
 <script>
-document.getElementById('s').onclick=function(){var u=location.href,b=this;if(navigator.share){navigator.share({title:'Nexora IA',url:u}).catch(function(){})}else{navigator.clipboard.writeText(u).then(function(){b.textContent='Link copiado'})}}
+var $=function(i){return document.getElementById(i)},API='https://aureno-comentarios.aurenotech.workers.dev';
+$('s').onclick=function(){var u=location.href,b=this;if(navigator.share){navigator.share({title:'Nexora IA',url:u}).catch(function(){})}else{navigator.clipboard.writeText(u).then(function(){b.textContent='Link copiado'})}};
+function load(){fetch(API).then(function(r){return r.json()}).then(function(a){var l=$('l');l.textContent='';if(!a.length){l.textContent='Seja o primeiro a comentar.'}a.forEach(function(c){var d=document.createElement('div'),n=document.createElement('b'),t=document.createElement('p');d.className='c';n.textContent=c.nome;t.textContent=c.texto;d.append(n,t);l.append(d)})}).catch(function(){$('l').textContent='Não foi possível carregar os comentários.'})}
+$('f').onsubmit=function(e){e.preventDefault();var f=e.target,m=$('m');m.textContent='A publicar…';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(function(r){return r.json()}).then(function(j){if(j.ok){f.reset();m.textContent='Comentário publicado.';load()}else{m.textContent=j.erro}}).catch(function(){m.textContent='Falhou. Tente outra vez.'})};
+load();
 </script>
 </body>
 </html>
