@@ -2,6 +2,28 @@
 set -e
 M=build-apk/app/src/main
 mkdir -p $M/java/tech/aureno/sombra $M/assets $M/res/drawable-nodpi
+python3 - <<'PY'
+# make_icon
+import zlib,struct
+def inside(x,y,cx,cy,r): return (x-cx)**2+(y-cy)**2<=r*r
+rows=bytearray()
+for y in range(512):
+    rows.append(0)
+    for x in range(512):
+        c=(11,10,20)
+        if inside(x,y,310,300,112): c=(255,77,109)
+        if inside(x,y,310,300,98): c=(0,0,0)
+        if inside(x,y,200,220,112): c=(255,255,255)
+        if inside(x,y,200,220,98): c=(123,97,255)
+        if inside(x,y,375,125,40): c=(255,211,77)
+        rows.extend(c)
+def chunk(t,d): return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+open('sombra/icon.png','wb').write(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',512,512,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(bytes(rows),9))+chunk(b'IEND',b''))
+PY
+git config user.name github-actions
+git config user.email github-actions@users.noreply.github.com
+git add sombra/icon.png
+git diff --cached --quiet || (git commit -m "Icone do Sombra Fujona" && git push)
 cp sombra/index.html $M/assets/
 cp sombra/icon.png $M/res/drawable-nodpi/icon.png
 cat > build-apk/settings.gradle <<'EOF'
@@ -14,7 +36,7 @@ plugins { id 'com.android.application' version '8.5.2' }
 android {
   namespace 'tech.aureno.sombra'
   compileSdk 34
-  defaultConfig { applicationId 'tech.aureno.sombra'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+  defaultConfig { applicationId 'tech.aureno.sombra'; minSdk 24; targetSdk 34; versionCode 2; versionName '1.1' }
   buildTypes { release { signingConfig signingConfigs.debug } }
 }
 EOF
