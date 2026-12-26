@@ -28,19 +28,22 @@ input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);bord
 p,li{color:var(--mu)}ol{padding-left:20px}details{padding:8px 0}summary{font-weight:600}
 footer{margin-top:28px;color:var(--mu);font-size:.85rem;text-align:center}footer img{width:96px;display:block;margin:0 auto 8px}
 .ic{position:relative;overflow:hidden}.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section{scroll-margin-top:70px}
 </style>
 </head>
 <body>
 <div class="w">
 <div class="bar"><img src="logo.svg" alt="">Aureno Store</div>
-<section>
-<div class="app"><div class="ic"><i></i><img src="icon.png" alt="" onerror="this.remove()"></div><div><h1>Nexora IA</h1><div class="ac">Aureno Tech</div></div></div>
+<nav id="atalhos" style="display:flex;gap:8px"><a class="btn alt" href="#nexora">Nexora IA</a><a class="btn alt" href="#sombra">Sombra Fujona</a></nav>
+<section id="nexora">
+<div class="app"><div class="ic"><i></i><img src="icon.png?v=2" alt="" onerror="this.remove()"></div><div><h1>Nexora IA</h1><div class="ac">Aureno Tech</div></div></div>
 <div class="stats"><div><b>58 MB</b><small>Tamanho</small></div><div><b>APK</b><small>Ficheiro</small></div><div><b>Android</b><small>Sistema</small></div></div>
 <a class="btn" href="https://github.com/AURENOTECH/aureno-store/releases/latest/download/Nexora-AI-c177101.apk">Instalar</a>
 <button class="btn alt" id="s">Partilhar</button>
 </section>
 <section><h2>Veja o vídeo</h2><iframe src="https://www.youtube.com/embed/Rg5_i7jadvk" title="Vídeo do Nexora IA" loading="lazy" allowfullscreen></iframe></section>
 <section><h2>Comentários</h2>
+<p id="media"></p>
 <form id="f">
 <div class="st" id="st" aria-label="Estrelas"></div>
 <input name="nome" placeholder="O seu nome" maxlength="40" required>
@@ -57,7 +60,7 @@ footer{margin-top:28px;color:var(--mu);font-size:.85rem;text-align:center}footer
 <details><summary>Porque aparece um aviso do Android?</summary><p>O Android avisa quando um aplicativo é instalado fora da Play Store.</p></details>
 <details><summary>Funciona no iPhone?</summary><p>Não. O ficheiro APK é só para Android.</p></details>
 </section>
-<section><div class="app"><img src="sombra/icon.png" alt="" style="width:84px;height:84px;border-radius:20px;flex:none"><div><h2>Sombra Fujona</h2><div class="ac">Jogo · Aureno Tech</div></div></div><p style="margin:12px 0">Fuja da sua própria sombra: apanhe as luzes e encontre a saída.</p><a class="btn" href="https://github.com/AURENOTECH/aureno-store/releases/download/sombra-v1/Sombra-Fujona.apk">Instalar o jogo</a><a class="btn alt" href="sombra/">Jogar no navegador</a></section>
+<section id="sombra"><div class="app"><img src="sombra/icon.png?v=2" alt="" style="width:84px;height:84px;border-radius:20px;flex:none"><div><h2>Sombra Fujona</h2><div class="ac">Jogo · Aureno Tech</div></div></div><p style="margin:12px 0">Fuja da sua própria sombra: apanhe as luzes e encontre a saída.</p><a class="btn" href="https://github.com/AURENOTECH/aureno-store/releases/download/sombra-v1/Sombra-Fujona.apk">Instalar o jogo</a><a class="btn alt" href="sombra/">Jogar no navegador</a></section>
 <section><h2>Mais aplicativos</h2><p>Novos aplicativos da Aureno Tech em breve.</p></section>
 <footer><img src="logo.svg" alt="Selo da Aureno Store">© Aureno Tech</footer>
 </div>
@@ -66,7 +69,7 @@ var $=function(i){return document.getElementById(i)},API='https://aureno-comenta
 $('s').onclick=function(){var u=location.href,b=this;if(navigator.share){navigator.share({title:'Nexora IA',url:u}).catch(function(){})}else{navigator.clipboard.writeText(u).then(function(){b.textContent='Link copiado'})}};
 function pinta(n){nota=n;[].forEach.call($('st').children,function(b,i){b.className=i<n?'on':''})}
 [1,2,3,4,5].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent='\u2605';b.setAttribute('aria-label',n+' estrelas');b.onclick=function(){pinta(n)};$('st').append(b)});
-function load(){fetch(API).then(function(r){return r.json()}).then(function(a){var l=$('l');l.textContent='';if(!a.length){l.textContent='Seja o primeiro a comentar.'}a.forEach(function(c){var d=document.createElement('div'),n=document.createElement('b'),s=document.createElement('div'),t=document.createElement('p');d.className='c';s.className='y';n.textContent=c.nome;s.textContent='\u2605'.repeat(c.estrelas)+'\u2606'.repeat(5-c.estrelas);t.textContent=c.texto;d.append(n,s,t);l.append(d)})}).catch(function(){$('l').textContent='Não foi possível carregar os comentários.'})}
+function load(){fetch(API).then(function(r){return r.json()}).then(function(a){var l=$('l');l.textContent='';$('media').textContent=a.length?'\u2605 '+(a.reduce(function(s,c){return s+c.estrelas},0)/a.length).toFixed(1)+' de 5 ('+a.length+' coment\u00e1rios)':'';if(!a.length){l.textContent='Seja o primeiro a comentar.'}a.forEach(function(c){var d=document.createElement('div'),n=document.createElement('b'),s=document.createElement('div'),t=document.createElement('p');d.className='c';s.className='y';n.textContent=c.nome;s.textContent='\u2605'.repeat(c.estrelas)+'\u2606'.repeat(5-c.estrelas);t.textContent=c.texto;d.append(n,s,t);l.append(d)})}).catch(function(){$('l').textContent='Não foi possível carregar os comentários.'})}
 $('f').onsubmit=function(e){e.preventDefault();var f=e.target,m=$('m');if(!nota){m.textContent='Toque nas estrelas para escolher a nota.';return}var d=Object.fromEntries(new FormData(f));d.estrelas=nota;m.textContent='A publicar\u2026';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j.ok){f.reset();pinta(0);m.textContent='Comentário publicado.';load()}else{m.textContent=j.erro}}).catch(function(x){m.textContent='Sem ligação ao serviço de comentários ('+x.message+').'})};
 load();
 </script>
