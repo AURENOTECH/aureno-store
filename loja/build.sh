@@ -35,7 +35,7 @@ android {
   flavorDimensions 'modo'
   productFlavors {
     real { dimension 'modo'; manifestPlaceholders = [adApp: 'ca-app-pub-5026982281882259~9071341978', label: 'Aureno Store']; resValue 'string', 'ad_unit', 'ca-app-pub-5026982281882259/8935931405' }
-    teste { dimension 'modo'; applicationIdSuffix '.teste'; manifestPlaceholders = [adApp: 'ca-app-pub-3940256099942544~3347511713', label: 'Aureno Store Teste']; resValue 'string', 'ad_unit', 'ca-app-pub-3940256099942544/9257395921' }
+    demo { dimension 'modo'; applicationIdSuffix '.teste'; manifestPlaceholders = [adApp: 'ca-app-pub-3940256099942544~3347511713', label: 'Aureno Store Teste']; resValue 'string', 'ad_unit', 'ca-app-pub-3940256099942544/9257395921' }
   }
   buildTypes { release { signingConfig signingConfigs.debug } }
 }
@@ -169,6 +169,6 @@ public class MainActivity extends Activity {
 EOF
 (cd build-loja && gradle assembleRelease --no-daemon)
 cp build-loja/app/build/outputs/apk/real/release/app-real-release.apk Aureno-Store.apk
-cp build-loja/app/build/outputs/apk/teste/release/app-teste-release.apk Aureno-Store-teste.apk
+cp build-loja/app/build/outputs/apk/demo/release/app-demo-release.apk Aureno-Store-teste.apk
 gh release create store-v1 Aureno-Store.apk --title 'Aureno Store 1.0' --notes 'Aplicativo da loja' --latest=false || gh release upload store-v1 Aureno-Store.apk --clobber
 gh release upload store-v1 Aureno-Store-teste.apk --clobber
