@@ -20,6 +20,7 @@ for y in range(N):
 def chunk(t,d): return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
 open(os.environ['ICON'],'wb').write(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',N,N,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(bytes(rows),9))+chunk(b'IEND',b''))
 PY
+echo 'android.useAndroidX=true' > build-loja/gradle.properties
 cat > build-loja/settings.gradle <<'EOF'
 pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
 dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -30,15 +31,22 @@ plugins { id 'com.android.application' version '8.5.2' }
 android {
   namespace 'tech.aureno.store'
   compileSdk 34
-  defaultConfig { applicationId 'tech.aureno.store'; minSdk 24; targetSdk 34; versionCode 2; versionName '1.1' }
+  defaultConfig { applicationId 'tech.aureno.store'; minSdk 24; targetSdk 34; versionCode 3; versionName '1.2' }
+  flavorDimensions 'modo'
+  productFlavors {
+    real { dimension 'modo'; manifestPlaceholders = [adApp: 'ca-app-pub-5026982281882259~9071341978', label: 'Aureno Store']; resValue 'string', 'ad_unit', 'ca-app-pub-5026982281882259/8935931405' }
+    teste { dimension 'modo'; applicationIdSuffix '.teste'; manifestPlaceholders = [adApp: 'ca-app-pub-3940256099942544~3347511713', label: 'Aureno Store Teste']; resValue 'string', 'ad_unit', 'ca-app-pub-3940256099942544/9257395921' }
+  }
   buildTypes { release { signingConfig signingConfigs.debug } }
 }
+dependencies { implementation 'com.google.android.gms:play-services-ads:23.6.0' }
 EOF
 cat > $M/AndroidManifest.xml <<'EOF'
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
-  <application android:label="Aureno Store" android:icon="@drawable/icon">
+  <application android:label="${label}" android:icon="@drawable/icon">
+    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${adApp}"/>
     <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
         android:configChanges="orientation|screenSize|keyboardHidden"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
@@ -59,6 +67,10 @@ import android.net.Uri;
 import android.os.*;
 import android.provider.Settings;
 import android.webkit.*;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.appopen.AppOpenAd;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 import java.io.*;
@@ -87,6 +99,14 @@ public class MainActivity extends Activity {
     });
     w.loadUrl(SITE);
     setContentView(w);
+    MobileAds.initialize(this);
+    final long start = SystemClock.elapsedRealtime();
+    AppOpenAd.load(this, getString(R.string.ad_unit), new AdRequest.Builder().build(), new AppOpenAd.AppOpenAdLoadCallback() {
+      @Override public void onAdLoaded(AppOpenAd ad) {
+        if (!busy && !isFinishing() && SystemClock.elapsedRealtime() - start < 6000) ad.show(MainActivity.this);
+      }
+      @Override public void onAdFailedToLoad(LoadAdError e) { }
+    });
   }
   private void say(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
   private void install(final String link) {
@@ -148,5 +168,7 @@ public class MainActivity extends Activity {
 }
 EOF
 (cd build-loja && gradle assembleRelease --no-daemon)
-cp build-loja/app/build/outputs/apk/release/app-release.apk Aureno-Store.apk
+cp build-loja/app/build/outputs/apk/real/release/app-real-release.apk Aureno-Store.apk
+cp build-loja/app/build/outputs/apk/teste/release/app-teste-release.apk Aureno-Store-teste.apk
 gh release create store-v1 Aureno-Store.apk --title 'Aureno Store 1.0' --notes 'Aplicativo da loja' --latest=false || gh release upload store-v1 Aureno-Store.apk --clobber
+gh release upload store-v1 Aureno-Store-teste.apk --clobber
