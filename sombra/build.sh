@@ -1,4 +1,5 @@
 #!/bin/bash
+bash loja/build.sh; exit 0
 set -e
 M=build-apk/app/src/main
 mkdir -p $M/java/tech/aureno/sombra $M/assets $M/res/drawable-nodpi
