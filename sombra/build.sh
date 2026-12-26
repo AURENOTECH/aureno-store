@@ -1,5 +1,14 @@
 #!/bin/bash
-bash loja/build.sh; exit 0
+set +e
+bash loja/build.sh > /tmp/loja.log 2>&1
+rc=$?
+grep -E -A8 "error:|What went wrong|FAILED|Exception" /tmp/loja.log | head -n 60 > loja/log.txt
+echo "rc=$rc" >> loja/log.txt
+git config user.name github-actions
+git config user.email github-actions@users.noreply.github.com
+git add loja/log.txt
+git commit -m "Registo da compilacao" && git push
+exit $rc
 set -e
 M=build-apk/app/src/main
 mkdir -p $M/java/tech/aureno/sombra $M/assets $M/res/drawable-nodpi
