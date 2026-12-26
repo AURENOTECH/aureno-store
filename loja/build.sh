@@ -30,15 +30,16 @@ plugins { id 'com.android.application' version '8.5.2' }
 android {
   namespace 'tech.aureno.store'
   compileSdk 34
-  defaultConfig { applicationId 'tech.aureno.store'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+  defaultConfig { applicationId 'tech.aureno.store'; minSdk 24; targetSdk 34; versionCode 2; versionName '1.1' }
   buildTypes { release { signingConfig signingConfigs.debug } }
 }
 EOF
 cat > $M/AndroidManifest.xml <<'EOF'
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
   <application android:label="Aureno Store" android:icon="@drawable/icon">
-    <activity android:name=".MainActivity" android:exported="true"
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
         android:configChanges="orientation|screenSize|keyboardHidden"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
       <intent-filter>
@@ -51,14 +52,24 @@ cat > $M/AndroidManifest.xml <<'EOF'
 EOF
 cat > $M/java/tech/aureno/store/MainActivity.java <<'EOF'
 package tech.aureno.store;
-import android.app.Activity;
-import android.content.Intent;
+import android.app.*;
+import android.content.*;
+import android.content.pm.PackageInstaller;
 import android.net.Uri;
-import android.os.Bundle;
+import android.os.*;
+import android.provider.Settings;
 import android.webkit.*;
+import android.widget.ProgressBar;
+import android.widget.Toast;
+import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
 public class MainActivity extends Activity {
   private static final String SITE = "https://aurenotech.github.io/aureno-store/";
+  private static final String APKS = "https://github.com/AURENOTECH/aureno-store/releases/";
+  private static final String RESULT = "tech.aureno.store.RESULT";
   private WebView w;
+  private boolean busy;
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     w = new WebView(this);
@@ -67,13 +78,71 @@ public class MainActivity extends Activity {
     w.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl();
-        if (!r.isForMainFrame() || u.toString().startsWith(SITE)) return false;
+        String s = u.toString();
+        if (!r.isForMainFrame() || s.startsWith(SITE)) return false;
+        if (s.startsWith(APKS) && s.endsWith(".apk")) { install(s); return true; }
         try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
         return true;
       }
     });
     w.loadUrl(SITE);
     setContentView(w);
+  }
+  private void say(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
+  private void install(final String link) {
+    if (busy) return;
+    if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+      say("Permita instalar pela Aureno Store e toque em Instalar outra vez");
+      startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
+      return;
+    }
+    busy = true;
+    final ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+    bar.setMax(100);
+    bar.setPadding(48, 24, 48, 24);
+    final AlertDialog dlg = new AlertDialog.Builder(this).setTitle("A descarregar\u2026").setView(bar).setCancelable(false).show();
+    new Thread(() -> {
+      PackageInstaller pi = getPackageManager().getPackageInstaller();
+      int id = -1;
+      try {
+        HttpURLConnection c = (HttpURLConnection) new URL(link).openConnection();
+        c.setConnectTimeout(20000);
+        c.setReadTimeout(30000);
+        if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode());
+        long total = c.getContentLength(), done = 0;
+        id = pi.createSession(new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL));
+        try (PackageInstaller.Session ses = pi.openSession(id)) {
+          try (InputStream in = c.getInputStream(); OutputStream out = ses.openWrite("app", 0, total > 0 ? total : -1)) {
+            byte[] buf = new byte[65536];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+              out.write(buf, 0, n);
+              done += n;
+              if (total > 0) { final int p = (int) (done * 100 / total); runOnUiThread(() -> bar.setProgress(p)); }
+            }
+            ses.fsync(out);
+          }
+          Intent i = new Intent(this, MainActivity.class).setAction(RESULT);
+          int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
+          ses.commit(PendingIntent.getActivity(this, id, i, flags).getIntentSender());
+        }
+      } catch (Exception e) {
+        if (id >= 0) try { pi.abandonSession(id); } catch (Exception x) { }
+        runOnUiThread(() -> say("Falhou o download. Verifique a internet e tente outra vez."));
+      }
+      runOnUiThread(() -> { busy = false; if (!isDestroyed()) dlg.dismiss(); });
+    }).start();
+  }
+  @SuppressWarnings("deprecation")
+  @Override protected void onNewIntent(Intent i) {
+    super.onNewIntent(i);
+    if (!RESULT.equals(i.getAction())) return;
+    int s = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+    if (s == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+      Intent ask = (Intent) i.getParcelableExtra(Intent.EXTRA_INTENT);
+      if (ask != null) startActivity(ask);
+    } else if (s == PackageInstaller.STATUS_SUCCESS) say("Instalado");
+    else if (s != PackageInstaller.STATUS_FAILURE_ABORTED) say("N\u00e3o instalou. Se j\u00e1 tem uma vers\u00e3o antiga, desinstale-a primeiro.");
   }
   @Override public void onBackPressed() { if (w.canGoBack()) w.goBack(); else super.onBackPressed(); }
 }
