@@ -8,81 +8,93 @@
 <title>Aureno Store | Aplicativos e jogos</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:light dark;--bg:#f6f6fb;--card:#fff;--tx:#1b1c22;--mu:#62646f;--ac:#5b3cff}
-@media(prefers-color-scheme:dark){:root{--bg:#0b0a14;--card:#17152a;--tx:#f1f0fa;--mu:#aaa7c4;--ac:#8f78ff}}
-*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{font-family:Roboto,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;padding-bottom:40px}
-.w{max-width:520px;margin:auto;padding:0 16px}
-.top{position:sticky;top:0;z-index:1;background:var(--bg);padding:10px 0}.bar{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:8px}.bar img{width:40px;height:40px}
-input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid #8886;border-radius:14px;padding:12px;margin-bottom:10px}
-.chips{display:flex;gap:8px}.chips button{font:600 .9rem system-ui;padding:6px 18px;border-radius:999px;border:1px solid #8886;background:none;color:var(--tx)}.chips button.on{background:var(--ac);border-color:var(--ac);color:#fff}
-h2{font-size:1.15rem;margin:22px 0 4px}h3{font-size:1.1rem;line-height:1.3}
-section,.card{background:var(--card);border-radius:20px;padding:16px;margin-top:12px}section h2{margin-top:0}
-.app{display:flex;gap:14px;align-items:center}.app img{width:72px;height:72px;border-radius:18px;flex:none;background:#06031a;object-fit:cover}
-small{display:block;color:var(--mu)}p,li{color:var(--mu)}
-.row{display:flex;gap:8px;margin-top:12px}
-.btn{display:block;flex:1;text-align:center;background:var(--ac);color:#fff;font:700 .95rem system-ui;padding:12px;border:2px solid var(--ac);border-radius:999px;text-decoration:none;width:100%}
-.alt{background:transparent;color:var(--ac)}
-details{padding-top:10px}summary{font-weight:600}ol{padding-left:20px}
-iframe{width:100%;max-width:280px;aspect-ratio:9/16;border:0;border-radius:16px;display:block;margin:10px auto 0}
-.st{display:flex;gap:4px;margin-bottom:10px}.st button{background:none;border:0;font-size:2.2rem;line-height:1;color:#9996;padding:4px}.st button.on,.y{color:#f5a623}
+:root{color-scheme:light dark;--bg:#fff;--soft:#f0f1f8;--tx:#1f1f24;--mu:#62646f;--ac:#5b3cff;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#111218;--soft:#1f212b;--tx:#ececf2;--mu:#a9abb8;--ac:#b4a5ff;--on:#1d1150}}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{font-family:Roboto,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;padding-bottom:90px}
+.w{max-width:560px;margin:auto;padding:0 16px}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:1}
+.search{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:999px;padding:6px 8px 6px 16px}.search input{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;outline:0;padding:8px 0}.search img{width:36px;height:36px}
+h2{font-size:1.15rem;margin:22px 0 10px;font-weight:600}
+.banner{display:block;margin-top:8px;border-radius:20px;padding:22px;color:#fff;background:linear-gradient(120deg,#1b0b4d,#5b3cff 60%,#22a6e0)}.banner b{display:block;font-size:1.5rem}
+.row{display:flex;align-items:center;gap:14px;padding:10px 0}.row>a{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.ic{width:64px;height:64px;border-radius:15px;flex:none;object-fit:cover;background:#06031a}
+.row b{display:block;font-weight:500}small{display:block;color:var(--mu)}
+.get{background:var(--ac);color:var(--on);border-radius:999px;padding:7px 18px;font-weight:600;font-size:.9rem;border:0;text-align:center}
+.big{display:block;width:100%;padding:12px;margin-top:10px;font:600 1rem system-ui}.ghost{background:var(--soft);color:var(--ac)}
+.head{display:flex;gap:18px;align-items:center;margin:8px 0}.head .ic{width:88px;height:88px;border-radius:20px}.head h1{font-size:1.5rem;line-height:1.2}.dev{color:var(--ac);font-weight:600}
+.stats{display:flex;text-align:center;margin:14px 0}.stats div{flex:1;border-right:1px solid #8884}.stats div:last-child{border:0}
+p,li{color:var(--mu)}ol{padding-left:20px}details{padding:8px 0}
+iframe{width:100%;max-width:270px;aspect-ratio:9/16;border:0;border-radius:16px;display:block;margin:auto}
+form input,textarea{width:100%;font:inherit;color:inherit;background:var(--soft);border:0;border-radius:14px;padding:12px;margin-bottom:10px}
+.st button{background:none;border:0;font-size:2.2rem;color:#9996;padding:0 4px}.st button.on,.y{color:#f5a623}
 .c{border-top:1px solid #8883;padding:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}
-footer{margin-top:28px;color:var(--mu);font-size:.85rem;text-align:center}footer img{width:96px;display:block;margin:0 auto 8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--soft);display:flex;justify-content:center;padding:8px 4px 10px;z-index:2}nav a{flex:1;max-width:140px;text-align:center;font-size:.78rem;color:var(--mu)}nav span{display:block;font-size:1.3rem;border-radius:999px;width:58px;margin:0 auto 2px}nav a.on{color:var(--tx);font-weight:700}nav a.on span{background:#7b61ff44}
 </style>
 </head>
 <body>
 <div class="w">
-<div class="top">
-<div class="bar"><img src="logo.svg" alt="">Aureno Store</div>
-<input id="q" type="search" placeholder="Pesquisar aplicativos e jogos" aria-label="Pesquisar">
-<div class="chips" id="cats"><button class="on" data-c="">Todos</button><button data-c="ia">IA</button><button data-c="jogo">Jogos</button></div>
-</div>
+<header id="hd"><div class="search"><input id="q" type="search" placeholder="Pesquisar apps e jogos" aria-label="Pesquisar"><img src="logo.svg" alt="Aureno Store"></div></header>
 
-<div class="card" data-cat="ia" data-t="nexora ia inteligencia artificial aplicativo">
-<div class="app"><img src="icon.png?v=2" alt=""><div><h3>Nexora IA</h3><small>Inteligência artificial · Aureno Tech</small><small>Android · 58 MB</small></div></div>
-<div class="row"><a class="btn" href="https://github.com/AURENOTECH/aureno-store/releases/latest/download/Nexora-AI-c177101.apk">Instalar</a><button class="btn alt share">Partilhar</button></div>
-<details><summary>Ver o vídeo</summary><iframe src="https://www.youtube.com/embed/Rg5_i7jadvk" title="Vídeo do Nexora IA" loading="lazy" allowfullscreen></iframe></details>
-</div>
+<main id="lista">
+<a class="banner" id="banner" href="#nexora"><small style="color:#ddd">Em destaque</small><b>Nexora IA</b>A inteligência artificial da Aureno Tech</a>
+<h2 id="titulo">Para si</h2>
+<div class="row" data-cat="apps" data-t="nexora ia inteligencia artificial"><a href="#nexora"><img class="ic" src="icon.png?v=2" alt=""><div><b>Nexora IA</b><small>Aureno Tech · IA</small><small>58 MB</small></div></a><a class="get" href="https://github.com/AURENOTECH/aureno-store/releases/latest/download/Nexora-AI-c177101.apk">Instalar</a></div>
+<div class="row" data-cat="jogos" data-t="sombra fujona jogo"><a href="#sombra"><img class="ic" src="sombra/icon.png?v=2" alt=""><div><b>Sombra Fujona</b><small>Aureno Tech · Jogo</small><small>Android e navegador</small></div></a><a class="get" href="https://github.com/AURENOTECH/aureno-store/releases/download/sombra-v1/Sombra-Fujona.apk">Instalar</a></div>
+<p id="nada" hidden>Nenhum resultado.</p>
+</main>
 
-<div class="card" data-cat="jogo" data-t="sombra fujona jogo luzes">
-<div class="app"><img src="sombra/icon.png?v=2" alt=""><div><h3>Sombra Fujona</h3><small>Jogo · Aureno Tech</small><small>Android e navegador</small></div></div>
-<div class="row"><a class="btn" href="https://github.com/AURENOTECH/aureno-store/releases/download/sombra-v1/Sombra-Fujona.apk">Instalar</a><a class="btn alt" href="sombra/">Jogar agora</a></div>
-<details><summary>Sobre o jogo</summary><p>Fuja da sua própria sombra: apanhe as luzes e encontre a saída. A partir do nível 5 há duas sombras.</p></details>
-</div>
-<p id="nada" class="card" hidden>Nenhum resultado. Tente outra palavra.</p>
+<main id="nexora" hidden>
+<p><a href="#">← Voltar</a></p>
+<div class="head"><img class="ic" src="icon.png?v=2" alt=""><div><h1>Nexora IA</h1><div class="dev">Aureno Tech</div></div></div>
+<div class="stats"><div><b>58 MB</b><small>Tamanho</small></div><div><b>IA</b><small>Categoria</small></div><div><b>Android</b><small>Sistema</small></div></div>
+<a class="get big" href="https://github.com/AURENOTECH/aureno-store/releases/latest/download/Nexora-AI-c177101.apk">Instalar</a>
+<button class="get big ghost share">Partilhar</button>
+<h2>Vídeo</h2><iframe src="https://www.youtube.com/embed/Rg5_i7jadvk" title="Vídeo do Nexora IA" loading="lazy" allowfullscreen></iframe>
+<h2>Sobre este app</h2><p>O aplicativo de inteligência artificial da Aureno Tech.</p>
+</main>
 
-<h2>A sua opinião</h2>
-<section>
-<p id="media"></p>
+<main id="sombra" hidden>
+<p><a href="#">← Voltar</a></p>
+<div class="head"><img class="ic" src="sombra/icon.png?v=2" alt=""><div><h1>Sombra Fujona</h1><div class="dev">Aureno Tech</div></div></div>
+<div class="stats"><div><b>Jogo</b><small>Categoria</small></div><div><b>Android</b><small>Sistema</small></div><div><b>1.1</b><small>Versão</small></div></div>
+<a class="get big" href="https://github.com/AURENOTECH/aureno-store/releases/download/sombra-v1/Sombra-Fujona.apk">Instalar</a>
+<a class="get big ghost" href="sombra/">Jogar no navegador</a>
+<h2>Sobre este jogo</h2><p>Fuja da sua própria sombra: apanhe as luzes e encontre a saída. A partir do nível 5 há duas sombras.</p>
+</main>
+
+<main id="opinioes" hidden>
+<h2>Opiniões sobre a loja</h2><p id="media"></p>
 <form id="f">
 <div class="st" id="st" aria-label="Estrelas"></div>
 <input name="nome" placeholder="O seu nome" maxlength="40" required>
 <textarea name="texto" placeholder="Escreva o seu comentário" rows="3" maxlength="500" required></textarea>
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-<button class="btn">Publicar comentário</button>
+<button class="get big">Publicar</button>
 <p id="m" role="status"></p>
 </form>
 <div id="l"></div>
-</section>
-
 <h2>Ajuda</h2>
-<section>
 <details><summary>Como instalo?</summary><ol><li>Toque em Instalar.</li><li>Abra o ficheiro descarregado.</li><li>Se o Android pedir, autorize a instalação.</li></ol></details>
 <details><summary>Porque aparece um aviso do Android?</summary><p>O Android avisa quando um aplicativo é instalado fora da Play Store.</p></details>
-<details><summary>Funciona no iPhone?</summary><p>Os ficheiros APK são só para Android. O Sombra Fujona também se joga no navegador.</p></details>
-</section>
-<footer><img src="logo.svg" alt="Selo da Aureno Store">Novos aplicativos em breve<br>© Aureno Tech</footer>
+</main>
 </div>
+
+<nav><a href="#" data-v=""><span>⌂</span>Início</a><a href="#jogos" data-v="jogos"><span>♟</span>Jogos</a><a href="#apps" data-v="apps"><span>▦</span>Apps</a><a href="#opinioes" data-v="opinioes"><span>★</span>Opiniões</a></nav>
+
 <script>
-var $=function(i){return document.getElementById(i)},API='https://aureno-comentarios.aurenotech.workers.dev',nota=0,cat='';
+var $=function(i){return document.getElementById(i)},all=function(s){return document.querySelectorAll(s)},API='https://aureno-comentarios.aurenotech.workers.dev',nota=0;
 function limpa(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
-function filtra(){var q=limpa($('q').value),n=0;document.querySelectorAll('[data-cat]').forEach(function(c){var ok=(!cat||c.dataset.cat==cat)&&c.dataset.t.indexOf(q)>=0;c.hidden=!ok;if(ok)n++});$('nada').hidden=n>0}
-$('q').oninput=filtra;
-$('cats').onclick=function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[].forEach.call(this.children,function(x){x.className=x==b?'on':''});filtra()};
-document.querySelector('.share').onclick=function(){var u=location.href,b=this;if(navigator.share){navigator.share({title:'Aureno Store',url:u}).catch(function(){})}else{navigator.clipboard.writeText(u).then(function(){b.textContent='Link copiado'})}};
+function mostra(){var v=location.hash.slice(1),det=v=='nexora'||v=='sombra'||v=='opinioes',cat=v=='jogos'||v=='apps'?v:'',q=limpa($('q').value),n=0;
+all('main').forEach(function(m){m.hidden=m.id!=(det?v:'lista')});$('hd').hidden=det;
+all('[data-cat]').forEach(function(r){var ok=(!cat||r.dataset.cat==cat)&&r.dataset.t.indexOf(q)>=0;r.hidden=!ok;if(ok)n++});
+$('nada').hidden=n>0;$('banner').hidden=!!(cat||q);$('titulo').textContent=cat=='jogos'?'Jogos':cat=='apps'?'Apps':q?'Resultados':'Para si';
+all('nav a').forEach(function(a){a.className=a.dataset.v==(det&&v!='opinioes'?'':v)?'on':''})}
+window.onhashchange=function(){mostra();scrollTo(0,0)};$('q').oninput=mostra;mostra();
+all('.share').forEach(function(b){b.onclick=function(){var u=location.href;if(navigator.share){navigator.share({title:'Aureno Store',url:u}).catch(function(){})}else{navigator.clipboard.writeText(u).then(function(){b.textContent='Link copiado'})}}});
 function pinta(n){nota=n;[].forEach.call($('st').children,function(b,i){b.className=i<n?'on':''})}
 [1,2,3,4,5].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent='\u2605';b.setAttribute('aria-label',n+' estrelas');b.onclick=function(){pinta(n)};$('st').append(b)});
-function load(){fetch(API).then(function(r){return r.json()}).then(function(a){var l=$('l');l.textContent='';$('media').textContent=a.length?'\u2605 '+(a.reduce(function(s,c){return s+c.estrelas},0)/a.length).toFixed(1)+' de 5 ('+a.length+' coment\u00e1rios)':'';if(!a.length){l.textContent='Seja o primeiro a comentar.'}a.forEach(function(c){var d=document.createElement('div'),n=document.createElement('b'),s=document.createElement('div'),t=document.createElement('p');d.className='c';s.className='y';n.textContent=c.nome;s.textContent='\u2605'.repeat(c.estrelas)+'\u2606'.repeat(5-c.estrelas);t.textContent=c.texto;d.append(n,s,t);l.append(d)})}).catch(function(){$('l').textContent='Não foi possível carregar os comentários.'})}
-$('f').onsubmit=function(e){e.preventDefault();var f=e.target,m=$('m');if(!nota){m.textContent='Toque nas estrelas para escolher a nota.';return}var d=Object.fromEntries(new FormData(f));d.estrelas=nota;m.textContent='A publicar\u2026';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j.ok){f.reset();pinta(0);m.textContent='Comentário publicado.';load()}else{m.textContent=j.erro}}).catch(function(x){m.textContent='Sem ligação ao serviço de comentários ('+x.message+').'})};
+function load(){fetch(API).then(function(r){return r.json()}).then(function(a){var l=$('l');l.textContent='';$('media').textContent=a.length?'\u2605 '+(a.reduce(function(s,c){return s+c.estrelas},0)/a.length).toFixed(1)+' de 5 ('+a.length+')':'';if(!a.length){l.textContent='Seja o primeiro a comentar.'}a.forEach(function(c){var d=document.createElement('div'),n=document.createElement('b'),s=document.createElement('div'),t=document.createElement('p');d.className='c';s.className='y';n.textContent=c.nome;s.textContent='\u2605'.repeat(c.estrelas)+'\u2606'.repeat(5-c.estrelas);t.textContent=c.texto;d.append(n,s,t);l.append(d)})}).catch(function(){$('l').textContent='Não foi possível carregar os comentários.'})}
+$('f').onsubmit=function(e){e.preventDefault();var f=e.target,m=$('m');if(!nota){m.textContent='Toque nas estrelas para escolher a nota.';return}var d=Object.fromEntries(new FormData(f));d.estrelas=nota;m.textContent='A publicar\u2026';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j.ok){f.reset();pinta(0);m.textContent='Comentário publicado.';load()}else{m.textContent=j.erro}}).catch(function(){m.textContent='Falhou. Tente outra vez.'})};
 load();
 </script>
 </body>
