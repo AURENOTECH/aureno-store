@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0a14">
+<title>Nexora IA</title>
+<style>
+*{box-sizing:border-box;margin:0}body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#0b0a14;color:#f1f0fa;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #2a2740;font-weight:700}header i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff,#8b5cf6 55%,#22c3ff)}header button{margin-left:auto}
+button{font:600 .95rem system-ui;color:#fff;background:#7b61ff;border:0;border-radius:999px;padding:9px 16px}
+#c{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}.u{align-self:flex-end;background:#7b61ff}.a{align-self:flex-start;background:#1b1930}
+form{display:flex;gap:8px;padding:10px 12px}textarea{flex:1;resize:none;font:inherit;color:inherit;background:#1b1930;border:0;border-radius:22px;padding:10px 16px}
+small{display:block;text-align:center;color:#8d89ab;font-size:.72rem;padding:0 12px 8px}
+</style>
+</head>
+<body>
+<header><i></i>Nexora IA<button id="n" type="button">Nova conversa</button></header>
+<div id="c"></div>
+<form id="f"><textarea id="t" rows="1" maxlength="1500" placeholder="Pergunte ao Nexora"></textarea><button id="e">Enviar</button></form>
+<small>As respostas podem ter erros. Não escreva dados pessoais ou senhas.</small>
+<script>
+var $=function(i){return document.getElementById(i)},h=[];
+try{h=JSON.parse(localStorage.getItem('nexora')||'[]')}catch(x){}
+function bolha(cl,tx){var d=document.createElement('div');d.className='m '+cl;d.textContent=tx;$('c').append(d);$('c').scrollTop=$('c').scrollHeight;return d}
+function mostra(){$('c').textContent='';bolha('a','Olá! Sou o Nexora IA. Em que posso ajudar?');h.forEach(function(m){bolha(m.role=='user'?'u':'a',m.content)})}
+function guarda(){try{localStorage.setItem('nexora',JSON.stringify(h.slice(-30)))}catch(x){}}
+$('n').onclick=function(){h=[];guarda();mostra()};
+$('f').onsubmit=function(ev){ev.preventDefault();var q=$('t').value.trim();if(!q||$('e').disabled)return;$('t').value='';$('e').disabled=true;h.push({role:'user',content:q});bolha('u',q);var b=bolha('a','A pensar\u2026');
+fetch('https://nexora-ia.aurenotech.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagens:h})}).then(function(r){return r.json()}).then(function(j){if(!j.resposta){h.pop();b.textContent=j.erro||'Erro.';return}b.textContent=j.resposta;h.push({role:'assistant',content:j.resposta});guarda()}).catch(function(){h.pop();b.textContent='Sem ligação. Verifique a internet.'}).finally(function(){$('e').disabled=false})};
+mostra();
+</script>
+</body>
+</html>
