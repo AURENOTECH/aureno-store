@@ -8,27 +8,30 @@
 <style>
 *{box-sizing:border-box;margin:0}body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#0b0a14;color:#f1f0fa;font:16px/1.5 system-ui,sans-serif}
 header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #2a2740;font-weight:700}header i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff,#8b5cf6 55%,#22c3ff)}header button{margin-left:auto}
-button{font:600 .95rem system-ui;color:#fff;background:#7b61ff;border:0;border-radius:999px;padding:9px 16px}
+button,.b{font:600 .95rem system-ui;color:#fff;background:#7b61ff;border:0;border-radius:999px;padding:9px 16px;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
 #c{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:85%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}.u{align-self:flex-end;background:#7b61ff}.a{align-self:flex-start;background:#1b1930}
-form{display:flex;gap:8px;padding:10px 12px}textarea{flex:1;resize:none;font:inherit;color:inherit;background:#1b1930;border:0;border-radius:22px;padding:10px 16px}
+.m{max-width:92%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}.u{align-self:flex-end;background:#7b61ff}.a{align-self:flex-start;background:#1b1930}.m img{max-width:100%;border-radius:12px}.m iframe{width:100%;height:420px;border:0;background:#fff;border-radius:12px}
+form{display:flex;gap:8px;padding:6px 12px;align-items:center}textarea,select{font:inherit;color:inherit;background:#1b1930;border:0;border-radius:22px;padding:10px 14px}textarea{flex:1;min-width:0;resize:none}form button{margin:0}
 small{display:block;text-align:center;color:#8d89ab;font-size:.72rem;padding:0 12px 8px}
 </style>
 </head>
 <body>
 <header><i></i>Nexora IA<button id="n" type="button">Nova conversa</button></header>
 <div id="c"></div>
+<form><select id="k" aria-label="O que criar"><option value="conversa">Conversa</option><option value="imagem">Imagem</option><option value="site">Site</option><option value="jogo">Jogo</option><option value="app">Código de app</option></select></form>
 <form id="f"><textarea id="t" rows="1" maxlength="1500" placeholder="Pergunte ao Nexora"></textarea><button id="e">Enviar</button></form>
-<small>As respostas podem ter erros. Não escreva dados pessoais ou senhas.</small>
+<small>As respostas podem ter erros. Não escreva dados pessoais ou senhas. Built with Llama.</small>
 <script>
-var $=function(i){return document.getElementById(i)},h=[];
+var $=function(i){return document.getElementById(i)},h=[],API='https://nexora-ia.aurenotech.workers.dev';
 try{h=JSON.parse(localStorage.getItem('nexora')||'[]')}catch(x){}
 function bolha(cl,tx){var d=document.createElement('div');d.className='m '+cl;d.textContent=tx;$('c').append(d);$('c').scrollTop=$('c').scrollHeight;return d}
 function mostra(){$('c').textContent='';bolha('a','Olá! Sou o Nexora IA. Em que posso ajudar?');h.forEach(function(m){bolha(m.role=='user'?'u':'a',m.content)})}
 function guarda(){try{localStorage.setItem('nexora',JSON.stringify(h.slice(-30)))}catch(x){}}
+function botao(b,nome,fn){var x=document.createElement('button');x.type='button';x.textContent=nome;x.onclick=fn;b.append(x)}
+function codigo(b,tx,tipo){var m=tx.match(/```[a-z]*\n([\s\S]*?)(```|$)/i),c=m?m[1]:tx;botao(b,'Copiar',function(){navigator.clipboard.writeText(c)});if(tipo=='app')return;botao(b,'Ver',function(){var f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.srcdoc=c;b.append(f);this.remove()});var a=document.createElement('a');a.className='b';a.textContent='Descarregar';a.download=tipo+'.html';a.href=URL.createObjectURL(new Blob([c],{type:'text/html'}));b.append(a)}
 $('n').onclick=function(){h=[];guarda();mostra()};
-$('f').onsubmit=function(ev){ev.preventDefault();var q=$('t').value.trim();if(!q||$('e').disabled)return;$('t').value='';$('e').disabled=true;h.push({role:'user',content:q});bolha('u',q);var b=bolha('a','A pensar\u2026');
-fetch('https://nexora-ia.aurenotech.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensagens:h})}).then(function(r){return r.json()}).then(function(j){if(!j.resposta){h.pop();b.textContent=j.erro||'Erro.';return}b.textContent=j.resposta;h.push({role:'assistant',content:j.resposta});guarda()}).catch(function(){h.pop();b.textContent='Sem ligação. Verifique a internet.'}).finally(function(){$('e').disabled=false})};
+$('f').onsubmit=function(ev){ev.preventDefault();var q=$('t').value.trim(),k=$('k').value;if(!q||$('e').disabled)return;$('t').value='';$('e').disabled=true;bolha('u',q);var b=bolha('a','A criar\u2026'),img=k=='imagem',msg={role:'user',content:q};
+fetch(API+(img?'/imagem':'/'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(img?{pedido:q}:{tipo:k,mensagens:h.concat(msg)})}).then(function(r){return r.json()}).then(function(j){if(img&&j.imagem){b.textContent='';var i=new Image();i.src=j.imagem;i.alt=q;b.append(i);var a=document.createElement('a');a.className='b';a.textContent='Descarregar';a.download='nexora.jpg';a.href=j.imagem;b.append(a)}else if(j.resposta){b.textContent=j.resposta;if(k=='conversa'){h.push(msg,{role:'assistant',content:j.resposta});guarda()}else codigo(b,j.resposta,k)}else b.textContent=j.erro||'Erro.'}).catch(function(){b.textContent='Sem ligação. Verifique a internet.'}).finally(function(){$('e').disabled=false})};
 mostra();
 </script>
 </body>
