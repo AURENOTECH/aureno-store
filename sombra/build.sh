@@ -1,6 +1,6 @@
 #!/bin/bash
 set +e
-bash loja/build.sh > /tmp/loja.log 2>&1
+bash nexora/build.sh > /tmp/loja.log 2>&1
 rc=$?
 grep -E -A8 "error:|What went wrong|FAILED|Exception" /tmp/loja.log | head -n 60 > loja/log.txt
 echo "rc=$rc" >> loja/log.txt
