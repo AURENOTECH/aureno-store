@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora Mini</title>
+<style>*{box-sizing:border-box;margin:0}body{background:#0b0a14;color:#f1f0fa;font:16px/1.5 system-ui;max-width:560px;margin:auto;padding:16px 16px 90px}h1{font-size:1.3rem}small{color:#9a96b8}.m{padding:10px 14px;border-radius:18px;margin-top:10px;width:fit-content;max-width:90%;white-space:pre-wrap}.u{background:#7b61ff;margin-left:auto}.a{background:#1b1930}form{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:12px;background:#0b0a14}input{flex:1;min-width:0;font:inherit;color:inherit;background:#1b1930;border:0;border-radius:22px;padding:12px 16px}button{font:600 1rem system-ui;background:#7b61ff;color:#fff;border:0;border-radius:22px;padding:0 18px}</style>
+</head>
+<body>
+<h1>Nexora Mini</h1><small id="info"></small>
+<div id="c"></div>
+<form id="f"><input id="t" placeholder="Escreva aqui" autocomplete="off"><button>Enviar</button></form>
+<script>
+// Modelo proprio: rede neural de uma camada, treinada do zero neste aparelho
+var D=[
+['ola|oi|bom dia|boa tarde|boa noite|como estas|tudo bem','Olá! Sou o Nexora Mini. Em que posso ajudar?'],
+['quem es tu|como te chamas|qual e o teu nome|o que es','Sou o Nexora Mini, um modelo pequeno feito para a Aureno Tech.'],
+['o que e a aureno tech|fala da empresa|aureno|quem criou|quem te fez','A Aureno Tech é a empresa por trás da Aureno Store e do Nexora.'],
+['que aplicativos tem|quais sao os apps|o que ha na loja|aureno store|aplicativos','Na Aureno Store há o Nexora IA, o jogo Sombra Fujona e o aplicativo da loja.'],
+['como instalo|como instalar o apk|como baixar|descarregar aplicativo|instalacao','Toque em Instalar, abra o ficheiro e autorize a instalação se o Android pedir.'],
+['que jogo tem|sombra fujona|como se joga|quero jogar','No Sombra Fujona, apanhe as luzes e saia sem tocar na sua sombra.'],
+['obrigado|obrigada|valeu|muito bom|ajudaste','De nada! Se precisar, é só escrever.'],
+['adeus|tchau|ate logo|ate amanha|vou sair','Até logo!'],
+['o que sabes fazer|ajuda|em que ajudas|funcoes','Respondo sobre a Aureno Tech, a loja, o jogo e a instalação. Para o resto, use o Nexora IA.']];
+function partes(s){s=' '+s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()+' ';var r=[];for(var i=0;i<s.length-2;i++)r.push(s.substr(i,3));return r}
+var V={},nv=0,X=[];
+D.forEach(function(d,k){d[0].split('|').forEach(function(f){partes(f).forEach(function(g){if(!(g in V))V[g]=nv++});X.push([f,k])})});
+function vetor(s){var v={},n=0;partes(s).forEach(function(g){if(g in V){v[V[g]]=1;n++}});var ids=Object.keys(v);return{ids:ids,x:ids.length?1/Math.sqrt(ids.length):0,cob:n/Math.max(1,partes(s).length)}}
+var W=D.map(function(){return new Float64Array(nv+1)});
+function preve(v){var z=W.map(function(w){var s=w[nv];v.ids.forEach(function(i){s+=w[i]*v.x});return s}),m=Math.max.apply(null,z),e=z.map(function(a){return Math.exp(a-m)}),t=e.reduce(function(a,b){return a+b});return e.map(function(a){return a/t})}
+var ex=X.map(function(p){return[vetor(p[0]),p[1]]});
+for(var ep=0;ep<300;ep++)ex.forEach(function(p){var pr=preve(p[0]);W.forEach(function(w,k){var g=(k==p[1]?1:0)-pr[k];p[0].ids.forEach(function(i){w[i]+=.5*g*p[0].x});w[nv]+=.05*g})});
+document.getElementById('info').textContent='Treinado aqui com '+X.length+' frases. Sem limite e sem servidor. É um modelo muito pequeno.';
+function bolha(cl,tx){var d=document.createElement('div');d.className='m '+cl;d.textContent=tx;document.getElementById('c').append(d);d.scrollIntoView()}
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var t=document.getElementById('t'),q=t.value.trim();if(!q)return;t.value='';bolha('u',q);var v=vetor(q),p=preve(v),m=Math.max.apply(null,p);bolha('a',v.cob<.45||m<.4?'Ainda não sei responder a isso. Experimente o Nexora IA.':D[p.indexOf(m)][1])};
+</script>
+</body>
+</html>
