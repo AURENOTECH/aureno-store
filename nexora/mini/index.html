@@ -44,5 +44,13 @@ else if(m=q.replace(/,/g,'.').match(/^(?:quanto [eé] )?\s*(-?\d+(?:\.\d+)?)\s*(
 else if(/que horas|que dia [eé]|data de hoje/i.test(q))r=new Date().toLocaleString('pt-PT');
 if(r===null)return antigo(e);t.value='';bolha('u',q);bolha('a',r)};
 </script>
+<script id="nx-media">(function(){var f=document.getElementById('f'),ant=f.onsubmit,oc=false;
+function bt(d,nome,url,fich){var a=document.createElement('a');a.href=url;a.download=fich;a.textContent=nome;a.style.cssText='display:block;color:#b4a5ff;margin-top:8px';d.append(a)}
+function cx(cl){var d=document.createElement('div');d.className='m '+cl;document.getElementById('c').append(d);return d}
+f.onsubmit=function(e){e.preventDefault();var t=document.getElementById('t'),q=t.value.trim(),m=q.match(/^(?:(?:cria|faz|gera|desenha)s+)?(?:um |uma )?(imagem|foto|v[ií]deo)s+(?:de |do |da )?(.+)$/i);if(!m)return ant(e);if(oc)return;oc=true;t.value='';cx('u').textContent=q;var d=cx('a');d.textContent='A criar…';d.scrollIntoView();var video=/^v/i.test(m[1]);
+fetch('https://nexora-ia.aurenotech.workers.dev/imagem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pedido:m[2]})}).then(function(r){return r.json()}).then(function(j){if(!j.imagem)throw new Error(j.erro||'Não consegui criar a imagem.');var i=new Image();i.onload=function(){d.textContent='';i.style.cssText='max-width:100%;border-radius:12px';
+if(!video||!window.MediaRecorder){d.append(i);bt(d,'⬇ Descarregar imagem',j.imagem,'nexora.jpg');if(video)d.append('Este navegador não grava vídeo.');oc=false;return}
+var c=document.createElement('canvas');c.width=c.height=720;c.style.cssText='max-width:100%;border-radius:12px';d.append(c);var x=c.getContext('2d'),partes=[],rec=new MediaRecorder(c.captureStream(30)),ini=performance.now();rec.ondataavailable=function(ev){partes.push(ev.data)};rec.onstop=function(){var tipo=rec.mimeType||'video/webm',u=URL.createObjectURL(new Blob(partes,{type:tipo}));var v=document.createElement('video');v.src=u;v.controls=true;v.loop=true;v.style.cssText=c.style.cssText;c.replaceWith(v);bt(d,'⬇ Descarregar vídeo',u,'nexora.'+(tipo.indexOf('mp4')>=0?'mp4':'webm'));oc=false};
+function q2(agora){var p=Math.min(1,(agora-ini)/5000),s=720*(1+.25*p),o=(720-s)/2;x.drawImage(i,o,o,s,s);x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,640,720,80);x.fillStyle='#fff';x.font='bold 30px system-ui';x.textAlign='center';x.fillText(m[2].slice(0,40),360,690);if(p<1)requestAnimationFrame(q2);else rec.stop()}rec.start();requestAnimationFrame(q2)};i.src=j.imagem}).catch(function(x){d.textContent=x.message;oc=false})}})()</script>
 </body>
 </html>
