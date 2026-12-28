@@ -22,6 +22,10 @@ var D=[
 ['obrigado|obrigada|valeu|muito bom|ajudaste','De nada! Se precisar, é só escrever.'],
 ['adeus|tchau|ate logo|ate amanha|vou sair','Até logo!'],
 ['o que sabes fazer|ajuda|em que ajudas|funcoes','Respondo sobre a Aureno Tech, a loja, o jogo e a instalação. Para o resto, use o Nexora IA.']];
+/* nx-ensina */
+var ENS=[];try{ENS=JSON.parse(localStorage.getItem('nxmini')||'[]')}catch(e){}
+D.push(['funciona no iphone|tem para ios|iphone','Os APK são só para Android. No iPhone use o navegador.'],['como contactar|contacto|falar com voces|canal','Pode contactar a Aureno Tech pelo canal @aurenotech no YouTube.'],['e gratis|quanto custa|preco|pago','O Nexora e os aplicativos da loja são gratuitos, mas a IA online tem limites diários.'],['aviso do android|fonte desconhecida|e seguro instalar','O Android avisa porque a instalação é fora da Play Store. Descarregue só pela Aureno Store.'],['como ensinar|aprender|posso ensinar-te','Escreva: ensina: pergunta = resposta']);
+ENS.forEach(function(p){D.push([p[0],p[1]])});
 function partes(s){s=' '+s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()+' ';var r=[];for(var i=0;i<s.length-2;i++)r.push(s.substr(i,3));return r}
 var V={},nv=0,X=[];
 D.forEach(function(d,k){d[0].split('|').forEach(function(f){partes(f).forEach(function(g){if(!(g in V))V[g]=nv++});X.push([f,k])})});
@@ -33,6 +37,12 @@ for(var ep=0;ep<300;ep++)ex.forEach(function(p){var pr=preve(p[0]);W.forEach(fun
 document.getElementById('info').textContent='Treinado aqui com '+X.length+' frases. Sem limite e sem servidor. É um modelo muito pequeno.';
 function bolha(cl,tx){var d=document.createElement('div');d.className='m '+cl;d.textContent=tx;document.getElementById('c').append(d);d.scrollIntoView()}
 document.getElementById('f').onsubmit=function(e){e.preventDefault();var t=document.getElementById('t'),q=t.value.trim();if(!q)return;t.value='';bolha('u',q);var v=vetor(q),p=preve(v),m=Math.max.apply(null,p);bolha('a',v.cob<.45||m<.4?'Ainda não sei responder a isso. Experimente o Nexora IA.':D[p.indexOf(m)][1])};
+var antigo=document.getElementById('f').onsubmit;
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var t=document.getElementById('t'),q=t.value.trim();if(!q)return;var r=null,m;
+if(m=q.match(/^ensina:\s*([^=|]+)=(.+)$/i)){ENS.push([m[1].trim(),m[2].trim()]);try{localStorage.setItem('nxmini',JSON.stringify(ENS));r='Aprendi. Feche e abra a página para eu treinar de novo.'}catch(x){r='Não consegui guardar.'}}
+else if(m=q.replace(/,/g,'.').match(/^(?:quanto [eé] )?\s*(-?\d+(?:\.\d+)?)\s*([-+*x\/])\s*(-?\d+(?:\.\d+)?)\s*\??$/i)){var a=+m[1],b=+m[3],o=m[2];var n=o=='+'?a+b:o=='-'?a-b:o=='/'?a/b:a*b;r=isFinite(n)?'Resultado: '+String(Math.round(n*1e6)/1e6).replace('.',','):'Não se pode dividir por zero.'}
+else if(/que horas|que dia [eé]|data de hoje/i.test(q))r=new Date().toLocaleString('pt-PT');
+if(r===null)return antigo(e);t.value='';bolha('u',q);bolha('a',r)};
 </script>
 </body>
 </html>
