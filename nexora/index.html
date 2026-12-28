@@ -2,39 +2,61 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0b0a14">
 <title>Nexora IA</title>
 <style>
-*{box-sizing:border-box;margin:0}body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#0b0a14;color:#f1f0fa;font:16px/1.5 system-ui,sans-serif}
-header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #2a2740;font-weight:700}header i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff,#8b5cf6 55%,#22c3ff)}header button{margin-left:auto}
-button,.b{font:600 .95rem system-ui;color:#fff;background:#7b61ff;border:0;border-radius:999px;padding:9px 16px;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
-#c{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:92%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}.u{align-self:flex-end;background:#7b61ff}.a{align-self:flex-start;background:#1b1930}.m img{max-width:100%;border-radius:12px}.m iframe{width:100%;height:420px;border:0;background:#fff;border-radius:12px}
-form{display:flex;gap:8px;padding:6px 12px;align-items:center}textarea,select{font:inherit;color:inherit;background:#1b1930;border:0;border-radius:22px;padding:10px 14px}textarea{flex:1;min-width:0;resize:none}form button{margin:0}
-small{display:block;text-align:center;color:#8d89ab;font-size:.72rem;padding:0 12px 8px}
-body{background:radial-gradient(circle at 50% -10%,#2b1d66,#0b0a14 55%)}header{border:0;font-size:1.1rem}header i{width:32px;height:32px;box-shadow:0 0 18px #6b5cff}header button{background:#ffffff14}.m{max-width:90%;padding:12px 16px}.u{background:linear-gradient(120deg,#7b61ff,#3b82f6);border-bottom-right-radius:6px}.a{background:#ffffff10;border:1px solid #ffffff14;border-bottom-left-radius:6px}textarea,select{border:1px solid #ffffff1a;background:#1d1b33}select{font-size:.85rem;padding:6px 12px}.sug-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}.sug-chips button{margin:0;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1f;padding:16px 12px;text-align:left}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 50% -10%,#321f78,#0b0a14 55%);color:#f1f0fa;font:16px/1.55 system-ui,sans-serif;overflow:hidden}
+button,.b{font:600 .85rem system-ui;color:#fff;background:#ffffff14;border:1px solid #ffffff1a;border-radius:999px;padding:8px 13px;text-decoration:none;display:inline-block;margin:6px 6px 0 0}
+.p{background:linear-gradient(120deg,#7b61ff,#3b82f6);border:0}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px}header b{flex:1}header button{margin:0}header i,.orb{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fff,#8b5cf6 55%,#22c3ff);box-shadow:0 0 22px #6b5cff}
+#c{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:92%;padding:11px 15px;border-radius:20px;overflow-wrap:anywhere;flex:none;animation:in .25s ease}.t{white-space:pre-wrap}.u{align-self:flex-end;background:linear-gradient(120deg,#7b61ff,#3b82f6);border-bottom-right-radius:6px}.a{align-self:flex-start;background:#ffffff0f;border:1px solid #ffffff14;border-bottom-left-radius:6px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+pre{background:#05040c;border-radius:12px;padding:10px;overflow:auto;max-height:260px;font-size:.78rem;margin-top:6px}img{max-width:100%;border-radius:14px}iframe{width:80vw;max-width:100%;height:420px;border:0;background:#fff;border-radius:12px}
+.dots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:#b4a5ff;animation:d 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}@keyframes d{50%{transform:translateY(-6px)}}
+.hi{margin:auto;text-align:center}.hi .orb{width:88px;height:88px;margin:0 auto 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.grid button{margin:0;border-radius:18px;padding:15px 12px;text-align:left}
+#anx{padding:0 16px;font-size:.8rem;color:#b4a5ff}
+form{display:flex;gap:6px;align-items:flex-end;margin:6px 10px;background:#1d1b33;border:1px solid #ffffff1a;border-radius:26px;padding:6px}textarea{flex:1;min-width:0;resize:none;border:0;background:none;color:inherit;font:inherit;outline:0;padding:8px 4px;max-height:130px}form button,form label{margin:0;width:42px;height:42px;flex:none;padding:0;display:grid;place-items:center;font-size:1.1rem;border-radius:50%}
+small{display:block;text-align:center;color:#8d89ab;font-size:.68rem;padding:0 10px 6px}
+#menu{position:fixed;inset:0;background:#0008;z-index:5}#menu nav{width:82%;max-width:330px;height:100%;background:#131127;padding:16px;overflow:auto}.li{display:flex;gap:6px;align-items:center}.li button:first-child{flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:12px}
 </style>
 </head>
 <body>
-<header><i></i>Nexora IA<button id="n" type="button">Nova conversa</button></header>
+<header><button id="om" aria-label="Histórico">☰</button><i></i><b>Nexora IA</b><button id="n">➕ Nova</button></header>
 <div id="c"></div>
-<form><select id="k" aria-label="O que criar"><option value="conversa">Conversa</option><option value="imagem">Imagem</option><option value="site">Site</option><option value="jogo">Jogo</option><option value="app">Código de app</option></select></form>
-<form id="f"><textarea id="t" rows="1" maxlength="1500" placeholder="Pergunte ao Nexora"></textarea><button id="e">Enviar</button></form>
-<small>As respostas podem ter erros. Não escreva dados pessoais ou senhas. Built with Llama.</small>
+<div id="anx" hidden></div>
+<form id="f"><label class="b" aria-label="Anexar">📎<input id="fi" type="file" accept="image/*,.txt,.md,.csv,.json,.js,.html,.css,.py,.java,.kt,.xml" hidden></label><textarea id="t" rows="1" maxlength="4000" placeholder="Pergunte ao Nexora"></textarea><button type="button" id="mic" aria-label="Falar">🎤</button><button id="e" class="p" aria-label="Enviar">➤</button></form>
+<small>A IA pode errar. Não envie senhas nem dados pessoais. Built with Llama.</small>
+<div id="menu" hidden><nav><b>Conversas</b><div id="hl"></div></nav></div>
 <script>
-var $=function(i){return document.getElementById(i)},h=[],API='https://nexora-ia.aurenotech.workers.dev';
-try{h=JSON.parse(localStorage.getItem('nexora')||'[]')}catch(x){}
-function bolha(cl,tx){var d=document.createElement('div');d.className='m '+cl;d.textContent=tx;$('c').append(d);$('c').scrollTop=$('c').scrollHeight;return d}
-function mostra(){$('c').textContent='';bolha('a','Olá! Sou o Nexora IA. Em que posso ajudar?');h.forEach(function(m){bolha(m.role=='user'?'u':'a',m.content)})}
-function guarda(){try{localStorage.setItem('nexora',JSON.stringify(h.slice(-30)))}catch(x){}}
-function botao(b,nome,fn){var x=document.createElement('button');x.type='button';x.textContent=nome;x.onclick=fn;b.append(x)}
-function codigo(b,tx,tipo){var m=tx.match(/```[a-z]*\n([\s\S]*?)(```|$)/i),c=m?m[1]:tx;botao(b,'Copiar',function(){navigator.clipboard.writeText(c)});if(tipo=='app')return;botao(b,'Ver',function(){var f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.srcdoc=c;b.append(f);this.remove()});var a=document.createElement('a');a.className='b';a.textContent='Descarregar';a.download=tipo+'.html';a.href=URL.createObjectURL(new Blob([c],{type:'text/html'}));b.append(a)}
-$('n').onclick=function(){h=[];guarda();mostra()};
-$('f').onsubmit=function(ev){ev.preventDefault();var q=$('t').value.trim(),k=$('k').value;if(k=='conversa'&&/\b(cria|crie|criar|faz|faça|fazer|gera|gere|gerar|desenha|desenhe|quero)\b/i.test(q)){if(/imagem|foto|desenho|logo/i.test(q))k='imagem';else if(/jogo/i.test(q))k='jogo';else if(/\bsite\b|página/i.test(q))k='site';else if(/\bapp\b|aplicativo|\bapk\b/i.test(q))k='app'}if(!q||$('e').disabled)return;$('t').value='';$('e').disabled=true;bolha('u',q);var b=bolha('a','A criar\u2026'),img=k=='imagem',msg={role:'user',content:q};
-fetch(API+(img?'/imagem':'/'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(img?{pedido:q}:{tipo:k,mensagens:h.concat(msg)})}).then(function(r){return r.json()}).then(function(j){if(img&&j.imagem){b.textContent='';var i=new Image();i.src=j.imagem;i.alt=q;b.append(i);var a=document.createElement('a');a.className='b';a.textContent='Descarregar';a.download='nexora.jpg';a.href=j.imagem;b.append(a)}else if(j.resposta){b.textContent=j.resposta;if(k=='conversa'){h.push(msg,{role:'assistant',content:j.resposta});guarda()}else codigo(b,j.resposta,k)}else b.textContent=j.erro||'Erro.'}).catch(function(){b.textContent='Sem ligação. Verifique a internet.'}).finally(function(){$('e').disabled=false})};
-mostra();
+function $(i){return document.getElementById(i)}
+var API='https://nexora-ia.aurenotech.workers.dev',APP=navigator.userAgent.indexOf('NexoraApp')>=0,chats=[],cur,anexo=null,ocupado=false;
+try{chats=JSON.parse(localStorage.getItem('nx2')||'[]');if(!chats.length){var v=JSON.parse(localStorage.getItem('nexora')||'[]');if(v.length)chats=[{id:1,t:'Conversa anterior',m:v}]}}catch(x){}
+function guarda(){try{localStorage.setItem('nx2',JSON.stringify(chats.slice(0,30),function(k,v){return k=='img'?undefined:v}))}catch(x){}}
+function el(tag,cl,tx){var e=document.createElement(tag);if(cl)e.className=cl;if(tx!=null)e.textContent=tx;return e}
+function bt(pai,nome,fn){var b=el('button',null,nome);b.type='button';b.onclick=fn;pai.append(b);return b}
+function copiar(s){if(APP)location.href='nx://copiar?d='+encodeURIComponent(s);else navigator.clipboard.writeText(s)}
+function baixar(pai,url,nome){bt(pai,'⬇ Descarregar',function(){if(APP){location.href='nx://salvar?n='+nome+'&d='+encodeURIComponent(url);return}var a=el('a');a.href=url;a.download=nome;a.click()})}
+function novo(){if(ocupado)return;cur=chats.find(function(c){return !c.m.length});if(!cur){cur={id:Date.now(),t:'Nova conversa',m:[]};chats.unshift(cur)}mostra()}
+function corpo(d,m){if(m.img){var i=el('img');i.src=m.img;i.alt='Imagem criada';d.append(i);baixar(d,m.img,'nexora.jpg');return}
+m.content.split('```').forEach(function(s,i){if(i%2){var c=s.replace(/^[a-z0-9+#-]*\n/i,''),p=el('pre',null,c);d.append(p);bt(d,'📋 Copiar código',function(){copiar(c)});if(/<html|<!doctype/i.test(c)){bt(d,'▶ Ver',function(){var f=el('iframe');f.setAttribute('sandbox','allow-scripts');f.srcdoc=c;d.append(f);this.remove()});baixar(d,'data:text/html;charset=utf-8,'+encodeURIComponent(c),'nexora.html')}}else if(s.trim())d.append(el('div','t',s.replace(/\*\*/g,'').trim()))})}
+function mostra(){var c=$('c');c.textContent='';if(!cur.m.length){var h=el('div','hi');h.append(el('div','orb'),el('h2',null,'Como posso ajudar?'));var g=el('div','grid');[['🎨 Criar imagem','cria uma imagem de '],['🎮 Fazer jogo','faz um jogo de '],['🌐 Fazer site','faz um site para '],['💡 Tirar dúvida','explica-me '],['🌍 Traduzir','traduz para inglês: '],['📝 Resumir','resume este texto: ']].forEach(function(s){bt(g,s[0],function(){$('t').value=s[1];$('t').focus()})});h.append(g);c.append(h);return}
+cur.m.forEach(function(m,i){var d=el('div','m '+(m.role=='user'?'u':'a'));corpo(d,m);if(m.role=='assistant'){var r=el('div');bt(r,'📋 Copiar',function(){copiar(m.content)});if(i==cur.m.length-1)bt(r,'🔄 Regenerar',function(){if(ocupado)return;cur.m.pop();pede()});d.append(r)}c.append(d)});c.scrollTop=c.scrollHeight}
+function tipo(q){if(!/(^|\s)(cria|crie|criar|faz|faça|fazer|gera|gere|gerar|desenha|desenhe|quero)(\s|$)/i.test(q))return 'conversa';if(/imagem|foto|desenho|logo/i.test(q))return 'imagem';if(/jogo/i.test(q))return 'jogo';if(/\bsite\b|página/i.test(q))return 'site';if(/\bapp\b|aplicativo|\bapk\b/i.test(q))return 'app';return 'conversa'}
+function pede(){var chat=cur,u=chat.m[chat.m.length-1],k=u.k||'conversa',img=k=='imagem';ocupado=true;mostra();var w=el('div','m a dots');w.append(el('span'),el('span'),el('span'));$('c').append(w);$('c').scrollTop=1e9;
+var msgs=chat.m.slice(-12).map(function(m){return{role:m.role,content:m.ctx||m.content}});
+fetch(API+(img?'/imagem':'/'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(img?{pedido:u.content}:{tipo:k,mensagens:msgs,anexo:u.img})}).then(function(r){return r.json()}).then(function(j){if(img&&j.imagem)chat.m.push({role:'assistant',content:'(imagem criada)',img:j.imagem});else if(j.resposta)chat.m.push({role:'assistant',content:j.resposta});else throw new Error(j.erro||'Erro.');ocupado=false;guarda();mostra()}).catch(function(x){ocupado=false;w.className='m a';w.textContent=x.name=='TypeError'?'Sem ligação. Verifique a internet.':x.message;bt(w,'🔄 Tentar de novo',pede)})}
+$('f').onsubmit=function(ev){ev.preventDefault();var q=$('t').value.trim();if(ocupado||(!q&&!anexo))return;q=q||'Analisa este anexo.';var m={role:'user',content:q,k:tipo(q)};if(anexo){m.content=q+'\n📎 '+anexo.nome;if(anexo.img){m.img=anexo.img;m.k='conversa'}else m.ctx=q+'\n\nFicheiro '+anexo.nome+':\n'+anexo.txt}anexo=null;$('anx').hidden=true;$('fi').value='';$('t').value='';$('t').style.height='auto';if(!cur.m.length)cur.t=q.slice(0,40);cur.m.push(m);guarda();pede()};
+$('t').oninput=function(){this.style.height='auto';this.style.height=this.scrollHeight+'px'};
+function anexado(){var a=$('anx');a.hidden=false;a.textContent='📎 '+anexo.nome;bt(a,'✕',function(){anexo=null;a.hidden=true;$('fi').value=''})}
+$('fi').onchange=function(){var f=this.files[0];if(!f)return;if(f.type.indexOf('image/')==0){var i=new Image();i.onload=function(){var s=Math.min(1,900/Math.max(i.width,i.height)),c=el('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);anexo={nome:f.name,img:c.toDataURL('image/jpeg',.8)};anexado()};i.src=URL.createObjectURL(f)}else f.text().then(function(s){anexo={nome:f.name,txt:s.slice(0,6000)};anexado()})};
+window.nxVoz=function(s){$('t').value=($('t').value+' '+s).trim()};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!APP&&!SR)$('mic').hidden=true;
+$('mic').onclick=function(){if(APP){location.href='nx://voz';return}var r=new SR();r.lang='pt-PT';r.onresult=function(e){nxVoz(e.results[0][0].transcript)};r.start()};
+function lista(){var l=$('hl');l.textContent='';chats.forEach(function(c){var d=el('div','li');bt(d,c.t,function(){if(ocupado)return;cur=c;$('menu').hidden=true;mostra()});bt(d,'🗑',function(){if(ocupado)return;if(this.textContent!='Apagar?'){this.textContent='Apagar?';return}chats.splice(chats.indexOf(c),1);guarda();if(c==cur)novo();lista()});l.append(d)})}
+$('om').onclick=function(){lista();$('menu').hidden=false};$('menu').onclick=function(e){if(e.target==this)this.hidden=true};
+$('n').onclick=novo;novo();
 </script>
-<script>(function(){var c=document.getElementById('c'),t=document.getElementById('t');function chips(){if(c.children.length>1||c.querySelector('.sug-chips'))return;var s=document.createElement('div');s.className='sug-chips';[['🎨 Criar imagem','cria uma imagem de '],['🎮 Fazer jogo','faz um jogo de '],['🌐 Fazer site','faz um site para '],['💡 Tirar dúvida','explica-me ']].forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=function(){t.value=p[1];t.focus()};s.append(b)});c.append(s)}document.getElementById('f').addEventListener('submit',function(){if(t.value.trim()){var s=c.querySelector('.sug-chips');if(s)s.remove()}},true);document.getElementById('n').addEventListener('click',chips);chips()})()</script>
 </body>
 </html>
