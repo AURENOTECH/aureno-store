@@ -61,5 +61,14 @@ if(/^ensina:/i.test(q)||/\d\s*[-+*x\/]\s*\d/.test(q)||/que horas|que dia|data de
 t.value='';bolha('u',q);var tema=q.replace(/^(quem (é|e|foi)|o que (é|e|são|sao)|onde (é|e|fica)|qual (é|e|foi)|pesquisa( sobre)?|procura( por)?)\s+/i,'').replace(/[?!.]+$/,'').replace(/^(o|a|os|as|um|uma)\s+/i,'');var k=tema.toLowerCase();
 if(M[k]){bolha('a',M[k]+'\n(aprendido antes)');return}
 fetch('https://pt.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&format=json&origin=*&gsrsearch='+encodeURIComponent(tema)).then(function(r){return r.json()}).then(function(j){var pg=j.query&&Object.values(j.query.pages)[0];if(!pg||!pg.extract){bolha('a','Não encontrei nada sobre isso.');return}var x=pg.extract.slice(0,600);if(pg.extract.length>600)x+='…';var res=x+'\nFonte: Wikipédia, "'+pg.title+'"';M[k]=res;try{localStorage.setItem('nxweb',JSON.stringify(M))}catch(z){}bolha('a',res)}).catch(function(){bolha('a','Sem ligação à internet.')})}})()</script>
+<script id="nx-credits">(function(){var MAX=10,f=document.getElementById('f'),ant=f.onsubmit,c=document.getElementById('c'),info=document.getElementById('info'),C;
+var el=document.createElement('div');el.style.cssText='margin-top:6px;font-weight:700;color:#ffd166';info.after(el);
+function hoje(){return new Date().toLocaleDateString('pt-PT')}
+function ler(){try{C=JSON.parse(localStorage.getItem('nxcred'))}catch(e){}if(!C||C.d!==hoje())C={d:hoje(),n:MAX};mostra()}
+function mostra(){el.textContent='Créditos: '+C.n+' de '+MAX+' (imagem 1, vídeo 2)'}
+function guarda(){try{localStorage.setItem('nxcred',JSON.stringify(C))}catch(e){}mostra()}
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName!=='A'||!n.download)return;var custo=/deo/.test(n.textContent)?2:1;C.n=Math.max(0,C.n-custo);guarda()})})}).observe(c,{childList:true,subtree:true});
+f.onsubmit=function(e){ler();var q=document.getElementById('t').value.trim();var video=/v[ií]deo/i.test(q),media=/(v[ií]deo|imagem|foto|desenho)/i.test(q)&&/^(cria|crie|criar|faz|fa[cç]a|fazer|gera|gere|gerar|desenha|desenhe|quero|imagem|foto|desenho|v[ií]deo)/i.test(q);
+if(media&&C.n<(video?2:1)){e.preventDefault();document.getElementById('t').value='';bolha('u',q);bolha('a','Acabaram os créditos'+(video?' para vídeo':'')+'. Voltam amanhã.');return}return ant(e)};ler()})()</script>
 </body>
 </html>
